@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live Ka Na!</title>
+<meta name="description" content="Blast matching cameras before the shot is spoiled. How long can you stay live?">
+<meta property="og:title" content="Live Ka Na!">
+<meta property="og:description" content="Blast matching cameras before the shot is spoiled. Beat the team high score!">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#241a3d;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:400 15px 'Titan One',system-ui;border:0;cursor:pointer;color:#fff}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;background:#3d2f63;border-radius:12px;height:44px;padding:0 14px;font-size:13px}
+#over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#120b24b8}
+#over[hidden]{display:none}
+#card{background:#fff8ea;color:#241a3d;border-radius:26px;padding:26px 24px 24px;width:min(100%,350px);text-align:center;animation:in .35s cubic-bezier(.2,1.5,.4,1)}
+#why{font:900 17px/1.3 Nunito,system-ui}
+#new{font:400 20px 'Titan One',system-ui;color:#d4204a;margin-top:8px}
+#pts{font:400 60px/1.1 'Titan One',system-ui;margin:2px 0}
+#sub{font:800 16px/1.4 Nunito,system-ui;color:#5b4d78;margin-bottom:14px}
+#card{max-height:100%;overflow:auto}
+#who{display:flex;gap:8px;margin-bottom:14px}#who[hidden]{display:none}
+#nick{flex:1;min-width:0;height:50px;border:3px solid #241a3d;border-radius:14px;padding:0 12px;font:900 17px Nunito,system-ui;background:#fff;color:#241a3d}
+#nick:focus{outline:3px solid #ffd23f}
+#join{background:#241a3d;border-radius:14px;height:50px;padding:0 16px}
+#list{list-style:none;padding:0;margin-bottom:6px}
+#list li{display:flex;gap:10px;align-items:center;height:31px;padding:0 12px;border-radius:10px;font:900 16px Nunito,system-ui;text-align:left}
+#list li.me{background:#ffd23f}
+#list b{width:22px;font:400 15px "Titan One",system-ui;color:#5b4d78}#list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list i{font:400 16px "Titan One",system-ui}
+#note{font:800 13px/1.35 Nunito,system-ui;color:#5b4d78;min-height:18px}
+#swap{background:none;color:#5b4d78;font:900 14px Nunito,system-ui;text-decoration:underline;height:44px;padding:0 12px}#swap[hidden]{display:none}
+#re{width:100%;height:62px;border-radius:18px;background:#ed2e55;font-size:25px;box-shadow:0 6px 0 #a5143a}
+#re:active{transform:translateY(4px);box-shadow:0 2px 0 #a5143a}
+@keyframes in{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){#card{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Live Ka Na! game. Tap matching cameras that touch."></canvas>
+<button id="snd">Sound on</button>
+<div id="over" hidden><div id="card" role="dialog" aria-labelledby="why">
+<div id="why"></div><div id="new"></div><div id="pts"></div><div id="sub"></div>
+<form id="who"><input id="nick" maxlength="12" placeholder="Your nickname" aria-label="Your nickname" autocomplete="off" enterkeyhint="done"><button id="join">Save</button></form>
+<ol id="list" aria-label="Team scores"></ol><div id="note" role="status"></div><button id="swap" type="button" hidden></button>
+<button id="re">Again!</button>
+</div></div>
+<script src="rules.js"></script>
+<script src="art.js"></script>
+<script src="board.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
