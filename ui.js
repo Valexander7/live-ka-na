@@ -123,7 +123,9 @@ async function bank() { // keep this run's score, then share it with the team
   $('note').textContent = 'Getting team scores...';
   try {
     for (const e of Object.values(store.scores)) if (!e.sent && e.score) { await sendScore(e); e.sent = true; }
-    save(); const all = await topScores(); if (of !== g) return; paint(all); $('note').textContent = fresh ? 'Team scores' : `${store.name} plays next!`;
+    const all = await topScores();
+    for (const [k, e] of Object.entries(store.scores)) e.sent = all.length >= 100 || (all.find(a => a.id === k)?.score || 0) >= e.score; // retry any score that did not land
+    save(); if (of !== g) return; paint(all); $('note').textContent = fresh ? 'Team scores' : `${store.name} plays next!`;
   } catch { if (of === g) $('note').textContent = 'No connection. Your score is saved here and will be sent next time.'; }
 }
 $('who').onsubmit = e => { e.preventDefault(); const n = cleanName($('nick').value); if (!n) { $('note').textContent = 'Type a nickname first. Letters and numbers only.'; return; } store.name = n; $('nick').blur(); bank(); };
